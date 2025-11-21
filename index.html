@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nexus</title>
+    <script src="NexusUI.js"></script>
+  </head>
+  <body>
+    <div id="dial"></div>
+    <div id="instruments"></div>
+    <script>
+      var dial = new Nexus.Dial("#dial");
+      var newDial = new Nexus.Add.Dial("#instruments",{
+        size: [100,100]
+      })
+      var slider = new Nexus.Add.Slider("#instruments", {
+        size: [25, 100]
+      })
+      slider.on("change", ()=>{
+        console.log(Math.ceil(slider.value*100))
+      })
+      var piano = new Nexus.Add.Piano("#instruments",{
+        mode: "button"
+      })
+
+    </script>
+  </body>
+</html>
