@@ -7,23 +7,43 @@
     <script src="NexusUI.js"></script>
   </head>
   <body>
-    <div id="dial"></div>
-    <div id="instruments"></div>
+    <div id="piano"></div>
     <script>
-      var dial = new Nexus.Dial("#dial");
-      var newDial = new Nexus.Add.Dial("#instruments",{
-        size: [100,100]
-      })
-      var slider = new Nexus.Add.Slider("#instruments", {
-        size: [25, 100]
-      })
-      slider.on("change", ()=>{
-        console.log(Math.ceil(slider.value*100))
-      })
-      var piano = new Nexus.Add.Piano("#instruments",{
-        mode: "button"
-      })
-
+      var piano = new Nexus.Piano("#piano", {
+        lowNote: 60,
+        highNote: 60 + 24,
+      });
+      const keyBindings = {
+        z: 60,
+        s: 61,
+        x: 62,
+        d: 63,
+        c: 64,
+        v: 65,
+        g: 66,
+        b: 67,
+        h: 68,
+        n: 69,
+        j: 70,
+        m: 71,
+        ",": 72,
+        l: 73,
+        ".": 74,
+        ";": 75,
+        "/": 76,
+      };
+      document.addEventListener("keydown", (v) => {
+        const note = keyBindings[v.key];
+        if (note) {
+          piano.toggleKey(note, true);
+        }
+      });
+      document.addEventListener("keyup", (v) => {
+        const note = keyBindings[v.key];
+        if (note) {
+          piano.toggleKey(note, false);
+        }
+      });
     </script>
   </body>
 </html>
